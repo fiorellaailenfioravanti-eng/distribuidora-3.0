@@ -12,15 +12,9 @@ tiene la función que la habilita (`puede`, ver apps/permisos/context_processors
 {% endif %}
 {% if 'ver_inventario' in puede or 'gestionar_productos' in puede %}
 <li class="nav-item">
-    <a href="{% url 'apps.productos:listar_productos_admin' %}" class="sidebar-link {% if 'productos' in vista and 'categoria' not in vista %}active{% endif %}">
+    {# Categorías se abre desde el botón de Inventario de Productos: Productos queda marcado también ahí. #}
+    <a href="{% url 'apps.productos:listar_productos_admin' %}" class="sidebar-link {% if 'productos' in vista %}active{% endif %}">
         <i class="fa-solid fa-boxes-stacked"></i> Productos
-    </a>
-</li>
-{% endif %}
-{% if 'gestionar_categorias' in puede %}
-<li class="nav-item">
-    <a href="{% url 'apps.productos:listar_categorias' %}" class="sidebar-link {% if 'categoria' in vista %}active{% endif %}">
-        <i class="fa-solid fa-layer-group"></i> Categorías
     </a>
 </li>
 {% endif %}
